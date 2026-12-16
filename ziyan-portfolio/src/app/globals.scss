@@ -568,3 +568,89 @@ html[data-motion="off"] .marquee-group[aria-hidden="true"]{display:none}
   html:not([data-motion="on"]) .marquee-group:first-child>span{font-size:clamp(14px,1.6vw,23px);padding:0;gap:12px}
   html:not([data-motion="on"]) .marquee-group[aria-hidden="true"]{display:none}
 }
+
+/* Text interactions — restrained animated ink, without changing the layout. */
+@property --portfolio-title-ink {
+  syntax: "<color>";
+  inherits: false;
+  initial-value: #faf9f6;
+}
+.hero-v2 .hero-line{
+  width:fit-content;
+  color:var(--paper);
+  transition:color .32s var(--ease),filter .32s var(--ease);
+}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .hero-v2 .hero-line{
+    background-image:linear-gradient(105deg,var(--portfolio-title-ink) 0%,var(--portfolio-title-ink) 29%,#f2d6ae 40%,#dfff55 50%,#e6c394 60%,var(--portfolio-title-ink) 71%,var(--portfolio-title-ink) 100%);
+    background-size:350% 100%;
+    background-position:0% 50%;
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    -webkit-text-fill-color:transparent;
+    animation:hero-enter .92s var(--ease) both, portfolio-ink-sweep 7.6s ease-in-out 1s infinite;
+    animation-play-state:running,paused;
+    transition:--portfolio-title-ink .38s var(--ease),color .32s var(--ease);
+  }
+  .hero-v2 .hero-surname .hero-line{animation-delay:.13s,1.55s}
+  /* Use the existing visibility observer; pause the sheen offscreen. */
+  .hero-v2:has(.hero-frame.loop-active) .hero-line{animation-play-state:running,running}
+  .hero-v2 .hero-period{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+  .hero-v2 .hero-line::selection,.hero-v2 .hero-period::selection{
+    background:var(--lime);color:var(--ink);-webkit-text-fill-color:var(--ink)
+  }
+}
+@keyframes portfolio-ink-sweep{
+  0%,8%{background-position:0% 50%}
+  69%,100%{background-position:100% 50%}
+}
+
+.hero-v2 .hero-role,.hero-v2 .hero-actions .text-link,
+.marquee-group>span,.about-v2 .about-heading-line>[data-heading-line],
+.about-v2 .about-heading em,.about-v2 .about-lead strong,
+.about-v2 .about-intro-card .text-link,
+.about-v2 .about-topic h3{
+  transition:color .32s var(--ease);
+}
+.about-v2 .about-heading em{
+  text-decoration:underline .025em transparent;
+  text-underline-offset:.12em;
+  transition:color .35s var(--ease),text-decoration-color .35s var(--ease);
+}
+.about-v2 .about-topic h3{
+  transition:color .3s var(--ease),translate .3s var(--ease);
+}
+@media(hover:hover) and (pointer:fine){
+  .hero-v2 .hero-line:hover{--portfolio-title-ink:#dfff55;color:var(--lime)}
+  .hero-v2 .hero-role:hover,.hero-v2 .hero-actions .text-link:hover,
+  .marquee-group>span:hover{color:var(--lime)}
+  .about-v2 .about-heading-line:hover>[data-heading-line]{color:#614a29}
+  .about-v2 .about-heading em:hover{
+    color:#435719;text-decoration-color:currentColor
+  }
+  .about-v2 .about-lead strong:hover{color:#435719}
+  .about-v2 .about-intro-card .text-link:hover{color:#435719}
+  .about-v2 .about-topic summary:hover h3{color:#435719;translate:4px 0}
+}
+.hero-v2 .hero-actions .text-link:focus-visible{color:var(--lime)}
+.about-v2 .about-intro-card .text-link:focus-visible,
+.about-v2 .about-topic summary:focus-visible h3{color:#435719}
+
+/* Honor the existing motion toggle, the operating system and high contrast. */
+html[data-motion="off"] .hero-v2 .hero-line{
+  background:none;color:var(--paper);-webkit-text-fill-color:currentColor
+}
+html[data-motion="off"] .about-v2 .about-topic summary:hover h3{translate:none}
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="on"]) .hero-v2 .hero-line{
+    background:none;color:var(--paper);-webkit-text-fill-color:currentColor
+  }
+  html:not([data-motion="on"]) .about-v2 .about-topic summary:hover h3{translate:none}
+}
+@media(forced-colors:active){
+  .hero-v2 .hero-line,.hero-v2 .hero-period{
+    background:none;color:CanvasText;-webkit-text-fill-color:CanvasText
+  }
+}
+
