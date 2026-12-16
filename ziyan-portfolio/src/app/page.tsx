@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { ArrowUpRight, ArrowDown, Code2, Layers, Database, Workflow, Wrench, Gauge } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
@@ -8,6 +9,24 @@ import ContactForm from "@/components/ContactForm";
 import Footer from "@/components/Footer";
 import { identity, experiences, services, skills, targetRoles, education, credentials, activities, contact } from "@/content/portfolio";
 const icons=[Code2,Layers,Database,Workflow,Wrench,Gauge];
+
+function DarkChapterHeading({title}:{title:string}){
+  return <h2 className="display section-heading dark-chapter-heading" data-dark-heading data-loop aria-label={title}>
+    <span className="dark-heading-mask" aria-hidden="true">
+      {Array.from(title).map((character,index)=><span className="dark-glyph" data-dark-glyph key={index} style={{"--glyph-index":index} as CSSProperties}>{character}</span>)}
+    </span>
+  </h2>;
+}
+
+function CareerTitle({title}:{title:string}){
+  const separator=title.indexOf(" — ");
+  return separator===-1 ? <>{title}</> : <>{title.slice(0,separator+3)}<span className="career-project-name">{title.slice(separator+3)}</span></>;
+}
+
+const careerTerms=/(Django REST|five-member team|PostgreSQL|JWT authentication|role-based permissions|AI classification service|WordPress|Elementor|technical SEO|artificial intelligence & machine learning|artificial intelligence|AI and digital literacy|CGPA \d+(?:\.\d+)?\/\d+|\b\d+(?:\.\d+)?%)/gi;
+function CareerText({text}:{text:string}){
+  return <>{text.split(careerTerms).map((part,index)=>index%2===1 ? <span key={index} className={/^(CGPA|\d)/i.test(part)?"career-ink career-score":"career-ink"}>{part}</span>:part)}</>;
+}
 export default function Home(){
   const jsonLd={"@context":"https://schema.org","@type":"Person",name:identity.name,jobTitle:identity.title,url:identity.url,sameAs:[identity.github,identity.linkedin],description:identity.description};
   return <>
@@ -60,14 +79,32 @@ export default function Home(){
         </div>
       </section>
       <ProjectGallery/>
-      <section className="chapter experience-chapter" id="experience" data-theme="dark"><div className="container"><div className="section-kicker"><span>Experience</span><span>Internships &amp; client work</span></div><h2 className="display section-heading" data-reveal>Experience.</h2><div className="experience-list">{experiences.map(exp=><article className="experience-row" key={exp.title} data-reveal><div><p className="label">{exp.org}</p><h3>{exp.title}</h3></div><p>{exp.description}</p></article>)}</div></div></section>
+      <section className="chapter experience-chapter" id="experience" data-theme="dark">
+        <div className="container">
+          <div className="section-kicker"><span>Experience</span><span>Internships &amp; client work</span></div>
+          <DarkChapterHeading title="Experience."/>
+          <div className="experience-list">
+            {experiences.map(exp=><article className="experience-row career-row" key={exp.title} data-dark-row>
+              <div data-career-piece><p className="label">{exp.org}</p><h3><CareerTitle title={exp.title}/></h3></div>
+              <p data-career-piece><CareerText text={exp.description}/></p>
+            </article>)}
+          </div>
+        </div>
+      </section>
       <section className="chapter credentials-chapter" data-theme="dark" id="education"><div className="container">
-        <div className="section-kicker"><span>Education &amp; training</span></div><h2 className="display section-heading" data-reveal>Education.</h2>
-        <div className="education-list">{education.map(e=><article key={e.school} className="experience-row" data-reveal><div><h3>{e.school}</h3><p className="label">{e.detail}</p></div><p>{e.course}</p></article>)}</div>
-        <h3 className="subheading" data-reveal>Certifications and training</h3>
-        <div className="credential-list">{credentials.slice(0,3).map(([title,org])=><div className="credential" key={title} data-reveal><span>{title}</span><span className="muted">{org}</span></div>)}</div>
-        <details className="more-certificates"><summary>View additional certifications <span>+</span></summary><div className="credential-list">{credentials.slice(3).map(([title,org])=><div className="credential" key={title}><span>{title}</span><span className="muted">{org}</span></div>)}</div></details>
-        <h3 className="subheading activities-title">Achievements and activities</h3><div className="experience-list">{activities.map(([title,desc])=><article className="experience-row" key={title} data-reveal><h3>{title}</h3><p>{desc}</p></article>)}</div>
+        <div className="section-kicker"><span>Education &amp; training</span></div>
+        <DarkChapterHeading title="Education."/>
+        <div className="education-list">
+          {education.map(e=><article key={e.school} className="experience-row career-row" data-dark-row>
+            <div data-career-piece><h3>{e.school}</h3><p className="label"><CareerText text={e.detail}/></p></div>
+            <p data-career-piece><CareerText text={e.course}/></p>
+          </article>)}
+        </div>
+        <h3 className="subheading career-subheading" data-reveal>Certifications and <span>training</span></h3>
+        <div className="credential-list">{credentials.slice(0,3).map(([title,org])=><div className="credential" key={title} data-reveal><span><CareerText text={title}/></span><span className="muted">{org}</span></div>)}</div>
+        <details className="more-certificates"><summary>View additional certifications <span>+</span></summary><div className="credential-list">{credentials.slice(3).map(([title,org])=><div className="credential" key={title}><span><CareerText text={title}/></span><span className="muted">{org}</span></div>)}</div></details>
+        <h3 className="subheading activities-title career-subheading" data-reveal>Achievements and <span>activities</span></h3>
+        <div className="experience-list">{activities.map(([title,desc])=><article className="experience-row career-row" key={title} data-dark-row><h3 data-career-piece>{title}</h3><p data-career-piece><CareerText text={desc}/></p></article>)}</div>
       </div></section>
       <section className="chapter contact-chapter" id="contact" data-theme="dark"><div className="container"><div className="section-kicker"><span>Contact</span><span><span className="status-dot"/> Available for work</span></div><h2 className="display contact-heading"><span className="line-mask"><span className="closing-line">Get in touch<span className="hero-period">.</span></span></span></h2>
         <div className="contact-options"><article id="recruiter-contact" data-reveal><h3>For recruiters</h3><p>{contact.recruiter}</p><a href="#inquiry" className="text-link">Contact About a Role <ArrowUpRight size={18}/></a></article><article id="freelance-contact" data-reveal><h3>For freelance clients</h3><p>{contact.freelance}</p><a href="#inquiry" className="text-link">Discuss Your Project <ArrowUpRight size={18}/></a></article></div>

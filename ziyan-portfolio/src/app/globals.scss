@@ -815,3 +815,93 @@ html[data-motion="off"] .service-row:hover :is(h3,svg){transform:none}
   .white-ink-accent{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
   .service-stage{grid-template-columns:minmax(0,1fr)}
 }
+
+/* Dark editorial chapters — animated ink waves and legible career highlights. */
+.dark-chapter-heading{
+  line-height:.96;
+}
+.dark-heading-mask{
+  display:inline-flex;align-items:baseline;max-width:100%;
+  overflow:hidden;padding-block:.085em .16em;margin-block:-.085em -.16em;
+  white-space:nowrap;vertical-align:top;
+}
+.dark-glyph{
+  display:inline-block;flex-shrink:0;position:relative;
+  color:var(--paper);transform-origin:50% 78%;
+  animation:career-ink-wave 7s ease-in-out infinite;
+  animation-delay:calc(.85s + var(--glyph-index,0) * .115s);
+  animation-play-state:paused;
+  transition:translate .3s var(--ease),text-shadow .3s var(--ease);
+}
+.dark-chapter-heading.loop-active .dark-glyph{animation-play-state:running}
+.dark-glyph:last-child{animation:career-period-wave 7s ease-in-out infinite;animation-delay:calc(.85s + var(--glyph-index,0) * .115s);animation-play-state:paused}
+.dark-chapter-heading.loop-active .dark-glyph:last-child{animation-play-state:running}
+@keyframes career-ink-wave{
+  0%,9%,59%,100%{color:#faf9f6}
+  25%{color:#dfff55}
+  40%{color:#f6dcba}
+}
+@keyframes career-period-wave{
+  0%,9%,59%,100%{color:#dfff55}
+  25%{color:#faf9f6}
+  40%{color:#f1d9b2}
+}
+.career-row{
+  position:relative;isolation:isolate;
+}
+.career-row::before,.career-row::after,.credentials-chapter .credential::after{
+  content:"";position:absolute;pointer-events:none;
+}
+.career-row::before{
+  inset:0;z-index:-1;
+  background:linear-gradient(100deg,#dfff5509 0%,#d6a36a08 36%,transparent 80%);
+  opacity:0;transition:opacity .36s var(--ease);
+}
+.career-row::after,.credentials-chapter .credential::after{
+  height:1px;left:0;right:0;bottom:0;
+  background:linear-gradient(90deg,#dfff55,#dfff5559 45%,transparent 85%);
+  transform:scaleX(0);transform-origin:left;
+  transition:transform .62s var(--ease);
+}
+.career-row h3,.career-row .label,.career-row .career-project-name,
+.career-row .career-ink,.credentials-chapter .credential>span,
+.career-subheading>span{
+  transition:color .32s var(--ease);
+}
+.career-project-name{color:#dce5b7}
+.career-ink{color:var(--paper);font-weight:500}
+.career-score{color:var(--lime);font-weight:600;font-variant-numeric:tabular-nums}
+.career-subheading>span{color:#e2eac5}
+.credentials-chapter .credential{position:relative;isolation:isolate;transition:background .3s var(--ease)}
+.credentials-chapter .more-certificates summary{
+  transition:color .25s var(--ease),background .25s var(--ease);
+}
+.credentials-chapter .more-certificates summary>span{transition:transform .25s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .dark-glyph:hover{color:var(--lime)!important;translate:0 -5px;text-shadow:0 0 24px #dfff5530}
+  .career-row:hover::before{opacity:1}
+  .career-row:hover::after,.credentials-chapter .credential:hover::after{transform:scaleX(1)}
+  .career-row:hover h3{color:#f9f3df}
+  .career-row:hover .label{color:#e5e4d9}
+  .career-row:hover :is(.career-project-name,.career-ink){color:var(--lime)}
+  .education-list .career-row:hover h3{color:#e8f2bc}
+  .career-subheading:hover>span{color:var(--lime)}
+  .credentials-chapter .credential:hover{background:#dfff5508}
+  .credentials-chapter .credential:hover>span:first-child,
+  .credentials-chapter .credential:hover .career-ink{color:var(--lime)}
+  .credentials-chapter .credential:hover>.muted{color:var(--paper)}
+  .credentials-chapter .more-certificates summary:hover{color:var(--lime);background:#ffffff08}
+}
+.credentials-chapter .more-certificates summary:focus-visible{color:var(--lime)}
+html[data-motion="off"] .dark-glyph:hover{translate:none}
+html[data-motion="off"] .dark-glyph{color:var(--paper)}
+html[data-motion="off"] .dark-glyph:last-child{color:var(--lime)}
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="on"]) .dark-glyph{color:var(--paper)}
+  html:not([data-motion="on"]) .dark-glyph:last-child{color:var(--lime)}
+  html:not([data-motion="on"]) .dark-glyph:hover{translate:none}
+}
+@media(max-width:767px){
+  .dark-chapter-heading{font-size:clamp(47px,11.9vw,80px)}
+  .career-row::before{inset:0}
+}

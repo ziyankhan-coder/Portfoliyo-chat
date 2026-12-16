@@ -116,6 +116,27 @@ export default function AnimationDirector() {
         });
       });
 
+      // Dark chapters: individual letter masks and separate text-column entrances.
+      gsap.utils.toArray<HTMLElement>("[data-dark-heading]").forEach(heading => {
+        const glyphs = heading.querySelectorAll("[data-dark-glyph]");
+        if (!glyphs.length || heading.getBoundingClientRect().top < window.innerHeight * .3) return;
+        gsap.fromTo(glyphs, { yPercent: 115, opacity: .35 }, {
+          yPercent: 0, opacity: 1, duration: .84, ease: "power3.out",
+          stagger: desktop ? .055 : .035, clearProps: "transform,opacity",
+          scrollTrigger: { trigger: heading, start: "top 94%", once: true }
+        });
+      });
+
+      gsap.utils.toArray<HTMLElement>("[data-dark-row]").forEach(row => {
+        const pieces = row.querySelectorAll("[data-career-piece]");
+        if (!pieces.length || row.getBoundingClientRect().top < window.innerHeight * .72) return;
+        gsap.fromTo(pieces, { y: desktop ? 28 : 16, opacity: 0 }, {
+          y: 0, opacity: 1, duration: .82, stagger: .13, ease: "power3.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: row, start: "top 94%", once: true }
+        });
+      });
+
       gsap.utils.toArray<HTMLElement>("[data-metric]").forEach((card, index) => {
         const count = card.querySelector<HTMLElement>("[data-count]");
         const visual = count?.querySelector<HTMLElement>("[aria-hidden='true']");
