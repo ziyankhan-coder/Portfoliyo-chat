@@ -162,11 +162,13 @@ export default function AnimationDirector() {
         }, 0.12);
       });
 
-      const closing = document.querySelector<HTMLElement>(".closing-line");
-      if (closing && closing.getBoundingClientRect().top > window.innerHeight * 0.85) {
-        gsap.fromTo(closing, { yPercent: 105 }, {
-          yPercent: 0, duration: 0.95, ease: "power3.out", clearProps: "transform",
-          scrollTrigger: { trigger: closing.parentElement, start: "top 94%", once: true }
+      const closing = document.querySelector<HTMLElement>("[data-contact-heading]");
+      if (closing && closing.getBoundingClientRect().top > window.innerHeight * .85) {
+        const words = closing.querySelectorAll("[data-contact-word]");
+        gsap.fromTo(words, { yPercent: 110, opacity: .35 }, {
+          yPercent: 0, opacity: 1, duration: 1, stagger: .15, ease: "power4.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: { trigger: closing, start: "top 94%", once: true }
         });
       }
 

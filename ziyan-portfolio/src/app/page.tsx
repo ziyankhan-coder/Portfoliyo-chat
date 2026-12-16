@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { ArrowUpRight, ArrowDown, Code2, Layers, Database, Workflow, Wrench, Gauge } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Code2, Layers, Database, Workflow, Wrench, Gauge, BriefcaseBusiness } from "lucide-react";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
 import About from "@/components/About";
@@ -106,11 +106,39 @@ export default function Home(){
         <h3 className="subheading activities-title career-subheading" data-reveal>Achievements and <span>activities</span></h3>
         <div className="experience-list">{activities.map(([title,desc])=><article className="experience-row career-row" key={title} data-dark-row><h3 data-career-piece>{title}</h3><p data-career-piece><CareerText text={desc}/></p></article>)}</div>
       </div></section>
-      <section className="chapter contact-chapter" id="contact" data-theme="dark"><div className="container"><div className="section-kicker"><span>Contact</span><span><span className="status-dot"/> Available for work</span></div><h2 className="display contact-heading"><span className="line-mask"><span className="closing-line">Get in touch<span className="hero-period">.</span></span></span></h2>
-        <div className="contact-options"><article id="recruiter-contact" data-reveal><h3>For recruiters</h3><p>{contact.recruiter}</p><a href="#inquiry" className="text-link">Contact About a Role <ArrowUpRight size={18}/></a></article><article id="freelance-contact" data-reveal><h3>For freelance clients</h3><p>{contact.freelance}</p><a href="#inquiry" className="text-link">Discuss Your Project <ArrowUpRight size={18}/></a></article></div>
-        <ContactForm enabled={Boolean(process.env.CONTACT_WEBHOOK_URL)}/>
-        <div className="social-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={22}/></a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={22}/></a><a href={identity.url}>Portfolio <ArrowUpRight size={22}/></a></div>
-      </div></section>
+      <section className="chapter contact-chapter contact-v3" id="contact" data-theme="dark">
+        <div className="container">
+          <div className="section-kicker"><span>Contact</span><span><span className="status-dot"/> Available for work</span></div>
+          <div className="contact-stage" data-loop data-pointer-stage>
+            <div className="chapter-pointer-light" aria-hidden="true"/>
+            <h2 className="display contact-heading" data-contact-heading aria-label="Get in touch.">
+              <span className="contact-word-mask"><span data-contact-word>Get in</span></span>{" "}
+              <span className="contact-word-mask"><span data-contact-word><span className="contact-ink">touch</span><span className="contact-period">.</span></span></span>
+            </h2>
+            <a href="#inquiry" className="contact-jump">
+              <span className="contact-jump-ring" aria-hidden="true"/>
+              <ArrowDown size={33} strokeWidth={1.5} aria-hidden="true"/>
+              <span>Start an inquiry</span>
+            </a>
+          </div>
+          <div className="contact-options">
+            <article id="recruiter-contact" className="contact-card" data-reveal data-pointer-stage>
+              <div className="chapter-pointer-light" aria-hidden="true"/>
+              <div className="contact-card-head"><h3>For recruiters</h3><span className="contact-card-icon" aria-hidden="true"><BriefcaseBusiness size={23} strokeWidth={1.6}/></span></div>
+              <p>{contact.recruiter}</p>
+              <a href="#inquiry" className="contact-card-link" data-inquiry-type="Job opportunity">Contact About a Role <ArrowUpRight size={19}/></a>
+            </article>
+            <article id="freelance-contact" className="contact-card" data-reveal data-pointer-stage>
+              <div className="chapter-pointer-light" aria-hidden="true"/>
+              <div className="contact-card-head"><h3>For freelance clients</h3><span className="contact-card-icon" aria-hidden="true"><Code2 size={24} strokeWidth={1.6}/></span></div>
+              <p>{contact.freelance}</p>
+              <a href="#inquiry" className="contact-card-link" data-inquiry-type="Freelance project">Discuss Your Project <ArrowUpRight size={19}/></a>
+            </article>
+          </div>
+          <ContactForm enabled={Boolean(process.env.CONTACT_WEBHOOK_URL)}/>
+          <div className="social-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={22}/></a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={22}/></a><a href={identity.url}>Portfolio <ArrowUpRight size={22}/></a></div>
+        </div>
+      </section>
     </main>
     <Footer/><AnimationDirector/>
   </>;

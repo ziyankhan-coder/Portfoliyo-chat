@@ -1,5 +1,5 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { ArrowUpRight, Copy, Check } from "lucide-react";
 import { identity } from "@/content/portfolio";
 
@@ -7,6 +7,18 @@ const types=["Job opportunity","Freelance project","Website maintenance","Other"
 export default function ContactForm({enabled}:{enabled:boolean}) {
   const [status,setStatus]=useState<"idle"|"sending"|"success"|"error"|"draft">("idle");
   const [draft,setDraft]=useState("");
+  const [inquiryType,setInquiryType]=useState("");
+  // A normal contact-card link still works as an anchor without JavaScript.
+  useEffect(()=>{
+    const selectType=(event:MouseEvent)=>{
+      if(event.defaultPrevented||event.button!==0||event.metaKey||event.ctrlKey||event.altKey||event.shiftKey)return;
+      const source=event.target instanceof Element?event.target.closest<HTMLElement>("[data-inquiry-type]"):null;
+      const value=source?.dataset.inquiryType;
+      if(value&&types.includes(value))setInquiryType(value);
+    };
+    document.addEventListener("click",selectType);
+    return()=>document.removeEventListener("click",selectType);
+  },[]);
   const [copied,setCopied]=useState(false);
   const [copyFailed,setCopyFailed]=useState(false);
   async function submit(event:FormEvent<HTMLFormElement>){
@@ -26,18 +38,19 @@ export default function ContactForm({enabled}:{enabled:boolean}) {
     try{await navigator.clipboard.writeText(draft);setCopied(true);setCopyFailed(false)}
     catch{setCopyFailed(true)}
   }
-  return <form id="inquiry" className="inquiry-form" onSubmit={submit}>
+  return <form id="inquiry" className="inquiry-form" aria-labelledby="inquiry-title" onSubmit={submit}>
+    <h3 id="inquiry-title" className="inquiry-heading">Your inquiry<span>.</span></h3>
     <div className="form-grid">
       <label>Name<input name="name" autoComplete="name" maxLength={120} required placeholder="Your name"/></label>
       <label>Email address<input name="email" type="email" autoComplete="email" maxLength={254} required placeholder="you@example.com"/></label>
-      <label>I’m contacting you about<select name="type" defaultValue="" required><option value="" disabled>Select inquiry type</option>{types.map(t=><option key={t}>{t}</option>)}</select></label>
-      <label>Company or business name <small>Optional</small><input name="company" autoComplete="organization" maxLength={160} placeholder="Company"/></label>
+      <label>I’m contacting you about<select name="type" value={inquiryType} onChange={event=>setInquiryType(event.target.value)} required><option value="" disabled>Select inquiry type</option>{types.map(t=><option key={t}>{t}</option>)}</select></label>
+      <label><span className="field-caption">Company or business name <small>Optional</small></span><input name="company" autoComplete="organization" maxLength={160} placeholder="Company"/></label>
       <label className="full">Project brief or message<textarea name="message" rows={5} maxLength={4000} required placeholder="Tell me about the role or project…"/></label>
-      <label>Estimated budget <small>Optional</small><input name="budget" maxLength={100} placeholder="Budget range"/></label>
-      <label>Target timeline <small>Optional</small><input name="timeline" maxLength={120} placeholder="When would you like to start?"/></label>
+      <label><span className="field-caption">Estimated budget <small>Optional</small></span><input name="budget" maxLength={100} placeholder="Budget range"/></label>
+      <label><span className="field-caption">Target timeline <small>Optional</small></span><input name="timeline" maxLength={120} placeholder="When would you like to start?"/></label>
       <label className="honeypot" aria-hidden="true">Website<input tabIndex={-1} autoComplete="off" name="website"/></label>
     </div>
-    <div className="form-actions"><button className="pill light-pill" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending…":enabled?"Send Inquiry":"Prepare Inquiry"}<ArrowUpRight size={17}/></button>
+    <div className="form-actions"><button className="pill light-pill inquiry-submit" type="submit" disabled={status==="sending"}>{status==="sending"?"Sending…":enabled?"Send Inquiry":"Prepare Inquiry"}<ArrowUpRight size={17}/></button>
     {!enabled && <p className="muted">Prepare your inquiry and send it through LinkedIn. No data is sent automatically.</p>}</div>
     <div className="form-status" aria-live="polite">
       {status==="success"&&<p>Thanks for reaching out. Your message has been sent.</p>}
