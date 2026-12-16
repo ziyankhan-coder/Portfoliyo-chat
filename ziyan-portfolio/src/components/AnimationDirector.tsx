@@ -107,7 +107,7 @@ export default function AnimationDirector() {
       });
 
       // Editorial line-mask reveal with staggered lines.
-      gsap.utils.toArray<HTMLElement>(".about-heading, [data-white-heading]").forEach(heading => {
+      gsap.utils.toArray<HTMLElement>(".about-heading, [data-white-heading], [data-gallery-heading]").forEach(heading => {
         const lines = heading.querySelectorAll("[data-heading-line]");
         if (!lines.length || heading.getBoundingClientRect().top < window.innerHeight * 0.3) return;
         gsap.fromTo(lines, { yPercent: 108 }, {
@@ -191,21 +191,6 @@ export default function AnimationDirector() {
           scrollTrigger: { trigger: lime, start: "top bottom", end: "bottom top", scrub: 0.65 }
         });
       }
-
-      gsap.utils.toArray<HTMLElement>(".project-frame").forEach(frame => {
-        const primary = frame.querySelector<HTMLElement>(".primary-shot");
-        if (!primary) return;
-        const secondary = frame.querySelector<HTMLElement>(".secondary-shot");
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: frame, start: "top bottom", end: "bottom top", scrub: 0.75 },
-        });
-        tl.fromTo(primary, { scale: 0.92, y: desktop ? 60 : 18 }, {
-          scale: 1.055, y: desktop ? -35 : -12, ease: "none",
-        }, 0);
-        if (secondary) tl.fromTo(secondary, { y: desktop ? 65 : 22, x: desktop ? 15 : 6 }, {
-          y: desktop ? -30 : -12, x: desktop ? -10 : -4, ease: "none"
-        }, 0);
-      });
 
       // Restore exact accessible statistics on resize, disabling motion, or route unmount.
       return () => {
