@@ -22,7 +22,7 @@ export default function AnimationDirector() {
     };
   }, []);
 
-  // Scope pointer lighting to the two white-chapter surfaces. The native cursor,
+  // Scope pointer lighting to opted-in surfaces. The native cursor,
   // normal clicks, text selection and scrolling are never intercepted.
   useEffect(() => {
     if (preference === "off") return;
@@ -107,7 +107,7 @@ export default function AnimationDirector() {
       });
 
       // Editorial line-mask reveal with staggered lines.
-      gsap.utils.toArray<HTMLElement>(".about-heading, [data-white-heading], [data-gallery-heading]").forEach(heading => {
+      gsap.utils.toArray<HTMLElement>(".about-heading, [data-white-heading], [data-gallery-heading], [data-case-heading]").forEach(heading => {
         const lines = heading.querySelectorAll("[data-heading-line]");
         if (!lines.length || heading.getBoundingClientRect().top < window.innerHeight * 0.3) return;
         gsap.fromTo(lines, { yPercent: 108 }, {
