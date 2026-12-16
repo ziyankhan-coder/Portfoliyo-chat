@@ -1,0 +1,62 @@
+import { ArrowUpRight, ArrowDown, Code2, Layers, Database, Workflow, Wrench, Gauge } from "lucide-react";
+import Header from "@/components/Header";
+import Hero from "@/components/Hero";
+import About from "@/components/About";
+import AnimationDirector from "@/components/AnimationDirector";
+import ProjectGallery from "@/components/ProjectGallery";
+import ContactForm from "@/components/ContactForm";
+import Footer from "@/components/Footer";
+import { identity, experiences, services, skills, targetRoles, education, credentials, activities, contact } from "@/content/portfolio";
+const icons=[Code2,Layers,Database,Workflow,Wrench,Gauge];
+export default function Home(){
+  const jsonLd={"@context":"https://schema.org","@type":"Person",name:identity.name,jobTitle:identity.title,url:identity.url,sameAs:[identity.github,identity.linkedin],description:identity.description};
+  return <>
+    <script type="application/ld+json" dangerouslySetInnerHTML={{__html:JSON.stringify(jsonLd).replace(/</g,"\\u003c")}}/>
+    <a className="skip-link" href="#main">Skip to content</a>
+    <Header home/>
+    <main id="main">
+      <Hero/>
+      <About/>
+      <section className="chapter services-chapter" id="services" data-theme="light">
+        <div className="container">
+          <div className="section-kicker"><span>Services</span><span>Independent development</span></div>
+          <h2 className="display section-heading" data-reveal>Freelance web<br className="desktop-break"/> development &amp;<br className="desktop-break"/> technical support.</h2>
+          <div className="editorial-copy"><p className="label">How I can help</p><p className="lead">I build new websites and web applications, improve existing ones, and provide ongoing technical support. Tell me what you need built or fixed, and we can define the scope together.</p></div>
+          <div className="service-list">{services.map(([title,desc],index)=>{const Icon=icons[index];return <div className="service-row" key={title} data-reveal><Icon size={35} strokeWidth={1.35}/><h3>{title}</h3><p>{desc}</p></div>})}</div>
+          <div className="service-note"><p>Need help with a software issue or a technical project that doesn’t fit one of these services? Share the requirement and I’ll let you know how I can help.</p><a className="pill dark-pill" href="#freelance-contact">Discuss a Project <ArrowUpRight size={17}/></a></div>
+        </div>
+      </section>
+      <section className="chapter skills-chapter" id="skills" data-theme="light">
+        <div className="container">
+          <div className="section-kicker"><span>Skills and tools</span><span>Development stack</span></div>
+          <h2 className="display section-heading" data-reveal>Skills &amp; tools.</h2>
+          <div className="featured-skills" data-reveal aria-label="Core technologies"><span>Python</span><span>django<span className="brand-dot">.</span></span><span>React</span><span>PostgreSQL</span><span>WordPress</span></div>
+          <div className="skill-rows">{skills.map(([area,items])=><div className="skill-row" key={area} data-reveal><h3>{area}</h3><div>{items.map(skill=><span className="skill" key={skill}>{skill}</span>)}</div></div>)}</div>
+        </div>
+      </section>
+      <section className="electric-chapter" id="open-to-work" data-theme="light">
+        <div className="light-bands" aria-hidden="true"/><div className="container electric-inner">
+          <div className="section-kicker"><span>Open to work</span><span>Remote · Across India</span></div>
+          <h2 className="display electric-heading" data-reveal>Open to software<br className="desktop-break"/> development<br className="desktop-break"/> roles.</h2>
+          <div className="electric-bottom"><p>I’m open to full-time roles and internships in backend development, full-stack development, and software engineering. I’m available for remote opportunities and open to relocation across India.</p><div><p className="label">Target roles</p><ul>{targetRoles.map(role=><li key={role}>{role}</li>)}</ul></div><div className="actions"><a className="pill dark-pill" href="#recruiter-contact">Contact Me <ArrowUpRight size={17}/></a><a className="text-link" href={identity.github} target="_blank" rel="noreferrer">View GitHub <ArrowUpRight size={16}/></a><a className="text-link" href={identity.linkedin} target="_blank" rel="noreferrer">Connect on LinkedIn <ArrowUpRight size={16}/></a>{identity.resume&&<a className="text-link" href={identity.resume}>Download Resume <ArrowDown size={16}/></a>}</div></div>
+        </div>
+      </section>
+      <ProjectGallery/>
+      <section className="chapter experience-chapter" id="experience" data-theme="dark"><div className="container"><div className="section-kicker"><span>Experience</span><span>Internships &amp; client work</span></div><h2 className="display section-heading" data-reveal>Experience.</h2><div className="experience-list">{experiences.map(exp=><article className="experience-row" key={exp.title} data-reveal><div><p className="label">{exp.org}</p><h3>{exp.title}</h3></div><p>{exp.description}</p></article>)}</div></div></section>
+      <section className="chapter credentials-chapter" data-theme="dark" id="education"><div className="container">
+        <div className="section-kicker"><span>Education &amp; training</span></div><h2 className="display section-heading" data-reveal>Education.</h2>
+        <div className="education-list">{education.map(e=><article key={e.school} className="experience-row" data-reveal><div><h3>{e.school}</h3><p className="label">{e.detail}</p></div><p>{e.course}</p></article>)}</div>
+        <h3 className="subheading" data-reveal>Certifications and training</h3>
+        <div className="credential-list">{credentials.slice(0,3).map(([title,org])=><div className="credential" key={title} data-reveal><span>{title}</span><span className="muted">{org}</span></div>)}</div>
+        <details className="more-certificates"><summary>View additional certifications <span>+</span></summary><div className="credential-list">{credentials.slice(3).map(([title,org])=><div className="credential" key={title}><span>{title}</span><span className="muted">{org}</span></div>)}</div></details>
+        <h3 className="subheading activities-title">Achievements and activities</h3><div className="experience-list">{activities.map(([title,desc])=><article className="experience-row" key={title} data-reveal><h3>{title}</h3><p>{desc}</p></article>)}</div>
+      </div></section>
+      <section className="chapter contact-chapter" id="contact" data-theme="dark"><div className="container"><div className="section-kicker"><span>Contact</span><span><span className="status-dot"/> Available for work</span></div><h2 className="display contact-heading"><span className="line-mask"><span className="closing-line">Get in touch<span className="hero-period">.</span></span></span></h2>
+        <div className="contact-options"><article id="recruiter-contact" data-reveal><h3>For recruiters</h3><p>{contact.recruiter}</p><a href="#inquiry" className="text-link">Contact About a Role <ArrowUpRight size={18}/></a></article><article id="freelance-contact" data-reveal><h3>For freelance clients</h3><p>{contact.freelance}</p><a href="#inquiry" className="text-link">Discuss Your Project <ArrowUpRight size={18}/></a></article></div>
+        <ContactForm enabled={Boolean(process.env.CONTACT_WEBHOOK_URL)}/>
+        <div className="social-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={22}/></a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={22}/></a><a href={identity.url}>Portfolio <ArrowUpRight size={22}/></a></div>
+      </div></section>
+    </main>
+    <Footer/><AnimationDirector/>
+  </>;
+}
