@@ -20,7 +20,23 @@ export default function Home(){
       <section className="chapter services-chapter" id="services" data-theme="light">
         <div className="container">
           <div className="section-kicker"><span>Services</span><span>Independent development</span></div>
-          <h2 className="display section-heading" data-reveal>Freelance web<br className="desktop-break"/> development &amp;<br className="desktop-break"/> technical support.</h2>
+          <div className="service-stage" data-pointer-stage data-loop>
+            <div className="chapter-pointer-light" aria-hidden="true"/>
+            <h2 className="display section-heading white-chapter-heading" data-white-heading>
+              <span className="white-heading-mask"><span data-heading-line>Freelance web</span></span>{" "}
+              <span className="white-heading-mask"><span data-heading-line>development &amp;</span></span>{" "}
+              <span className="white-heading-mask"><span data-heading-line>technical <span className="white-ink-accent">support.</span></span></span>
+            </h2>
+            <div className="service-visual" aria-hidden="true">
+              <div className="kinetic-follow">
+                <div className="kinetic-orbit orbit-back"/>
+                <div className="kinetic-orbit orbit-cross"/>
+                <div className="kinetic-core"/>
+                <div className="kinetic-orbit orbit-front"/>
+                <div className="kinetic-orbit orbit-fine"/>
+              </div>
+            </div>
+          </div>
           <div className="editorial-copy"><p className="label">How I can help</p><p className="lead">I build new websites and web applications, improve existing ones, and provide ongoing technical support. Tell me what you need built or fixed, and we can define the scope together.</p></div>
           <div className="service-list">{services.map(([title,desc],index)=>{const Icon=icons[index];return <div className="service-row" key={title} data-reveal><Icon size={35} strokeWidth={1.35}/><h3>{title}</h3><p>{desc}</p></div>})}</div>
           <div className="service-note"><p>Need help with a software issue or a technical project that doesn’t fit one of these services? Share the requirement and I’ll let you know how I can help.</p><a className="pill dark-pill" href="#freelance-contact">Discuss a Project <ArrowUpRight size={17}/></a></div>
@@ -29,8 +45,10 @@ export default function Home(){
       <section className="chapter skills-chapter" id="skills" data-theme="light">
         <div className="container">
           <div className="section-kicker"><span>Skills and tools</span><span>Development stack</span></div>
-          <h2 className="display section-heading" data-reveal>Skills &amp; tools.</h2>
-          <div className="featured-skills" data-reveal aria-label="Core technologies"><span>Python</span><span>django<span className="brand-dot">.</span></span><span>React</span><span>PostgreSQL</span><span>WordPress</span></div>
+          <h2 className="display section-heading white-chapter-heading skills-heading" data-white-heading data-loop>
+            <span className="white-heading-mask"><span data-heading-line>Skills &amp; <span className="white-ink-accent">tools.</span></span></span>
+          </h2>
+          <div className="featured-skills" data-reveal data-pointer-stage aria-label="Core technologies"><span>Python</span><span>django<span className="brand-dot">.</span></span><span>React</span><span>PostgreSQL</span><span>WordPress</span><div className="chapter-pointer-light" aria-hidden="true"/></div>
           <div className="skill-rows">{skills.map(([area,items])=><div className="skill-row" key={area} data-reveal><h3>{area}</h3><div>{items.map(skill=><span className="skill" key={skill}>{skill}</span>)}</div></div>)}</div>
         </div>
       </section>

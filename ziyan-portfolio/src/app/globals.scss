@@ -654,3 +654,164 @@ html[data-motion="off"] .about-v2 .about-topic summary:hover h3{translate:none}
   }
 }
 
+
+/* White chapter: cursor lighting, kinetic glass and precise animated type. */
+.service-stage{
+  position:relative;isolation:isolate;display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,.30fr);
+  align-items:center;gap:clamp(22px,3vw,50px);
+  margin-top:32px;margin-bottom:clamp(40px,7vw,100px);
+}
+.service-stage .section-heading{position:relative;z-index:1;margin:0;min-width:0}
+.white-heading-mask{display:block;overflow:hidden;padding-bottom:.14em;margin-bottom:-.14em}
+.white-heading-mask>[data-heading-line]{display:block;transition:color .35s var(--ease)}
+.white-chapter-heading{color:var(--ink)}
+.white-ink-accent{color:var(--ink)}
+@supports ((background-clip:text) or (-webkit-background-clip:text)){
+  .white-ink-accent{
+    background-image:linear-gradient(102deg,#111 0%,#111 28%,#59402a 37%,#53661d 50%,#344521 62%,#111 72%,#111 100%);
+    background-size:350% 100%;background-position:0% 50%;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;
+    animation:white-ink-pass 7.5s ease-in-out 1.15s infinite;
+    animation-play-state:paused;
+  }
+  .service-stage.loop-active .white-ink-accent,.skills-heading.loop-active .white-ink-accent{animation-play-state:running}
+  .white-ink-accent::selection{background:var(--lime);color:var(--ink);-webkit-text-fill-color:var(--ink)}
+}
+@keyframes white-ink-pass{
+  0%,10%{background-position:0% 50%}
+  73%,100%{background-position:100% 50%}
+}
+.chapter-pointer-light{
+  position:absolute;z-index:0;pointer-events:none;left:0;top:0;
+  width:clamp(300px,35vw,530px);aspect-ratio:1;
+  background:radial-gradient(circle,#d9bdf45c 0%,#d9bdf439 34%,#dfff5528 48%,transparent 71%);
+  opacity:0;transform:translate3d(var(--pointer-x,0px),var(--pointer-y,0px),0) translate(-50%,-50%);
+  transition:transform .3s cubic-bezier(.18,.72,.28,1),opacity .42s var(--ease);
+}
+[data-pointer-active]>.chapter-pointer-light{opacity:.82}
+
+/* A lightweight ornamental visualization of connected engineering systems. */
+.service-visual{
+  position:relative;z-index:1;justify-self:end;width:100%;max-width:425px;aspect-ratio:1;
+  border-radius:50%;isolation:isolate;pointer-events:none;
+  background:radial-gradient(circle at 30% 16%,#ffffff 2%,#f7f5f9 32%,#e9e0f4 65%,#f1edf5 100%);
+  border:1px solid #c6b4df73;
+  box-shadow:0 32px 68px -42px #66469b80,inset 0 0 33px #fff;
+  display:grid;place-items:center;
+}
+.service-visual::before,.service-visual::after{
+  content:"";position:absolute;border-radius:50%;pointer-events:none;
+}
+.service-visual::before{inset:9%;border:1px solid #9e84c126;box-shadow:inset 0 0 35px #ffffffad}
+.service-visual::after{inset:3%;border:1px solid #ffffffda}
+.kinetic-follow{
+  position:relative;width:78%;aspect-ratio:1;
+  transform:perspective(780px) translate3d(var(--orb-shift-x,0px),var(--orb-shift-y,0px),0) rotateX(var(--orb-tilt-x,0deg)) rotateY(var(--orb-tilt-y,0deg));
+  transition:transform .48s cubic-bezier(.2,.75,.26,1);
+}
+.kinetic-core{
+  position:absolute;inset:26%;border-radius:50%;z-index:2;
+  background:radial-gradient(circle at 22% 18%,#fff 0%,#f3eaff 15%,#d9bdf4 34%,#9d6dea 58%,#5c3f9d 80%,#392357 100%);
+  border:1px solid #a18bc3a6;
+  box-shadow:0 12px 28px #5b337650,inset -7px -9px 16px #4e297a62,inset 4px 5px 10px #fff9;
+  animation:kinetic-core-breathe 5.5s ease-in-out infinite;animation-play-state:paused;
+}
+.kinetic-core::after{
+  content:"";position:absolute;inset:10%;border-radius:50%;
+  background:radial-gradient(ellipse at 30% 16%,#fff9 0%,transparent 44%);
+  transform:rotate(-32deg);pointer-events:none;
+}
+.kinetic-orbit{
+  position:absolute;inset:6%;border-radius:50%;
+  border:2px solid #8063b15c;
+  box-shadow:inset 0 0 0 1px #fff9,0 0 10px #9a7ac22c;
+  transform:rotate(var(--orbit-start)) scaleY(var(--orbit-flat));
+  animation:kinetic-orbit-spin var(--orbit-speed) linear infinite;
+  animation-play-state:paused;
+}
+.kinetic-orbit::after{
+  content:"";position:absolute;width:5%;aspect-ratio:1;left:7%;top:10%;border-radius:50%;
+  background:radial-gradient(circle at 30% 24%,#fff,#d9bdf4 30%,#7753ab 78%);
+  box-shadow:0 0 0 3px #fff8,0 3px 12px #61468a52;
+}
+.orbit-back{--orbit-start:-33deg;--orbit-end:327deg;--orbit-flat:.46;--orbit-speed:16s;z-index:1}
+.orbit-cross{
+  --orbit-start:46deg;--orbit-end:-314deg;--orbit-flat:.52;--orbit-speed:23s;z-index:1;inset:3%;
+  border-color:#ae94d0a0;
+}
+.orbit-front{
+  --orbit-start:105deg;--orbit-end:465deg;--orbit-flat:.38;--orbit-speed:19s;z-index:3;
+  border-color:#8261b097;box-shadow:inset 0 0 0 1px #fff9,0 4px 12px #60458228;
+}
+.orbit-fine{
+  --orbit-start:-76deg;--orbit-end:-436deg;--orbit-flat:.74;--orbit-speed:28s;z-index:3;inset:0;
+  border:1px solid #8d72ba43;box-shadow:none;
+}
+.orbit-fine::after{width:3.5%;background:#dfff55;box-shadow:0 0 0 3px #fff9,0 0 15px #b7cf4e68}
+.service-stage.loop-active :is(.kinetic-orbit,.kinetic-core){animation-play-state:running}
+@keyframes kinetic-orbit-spin{
+  from{transform:rotate(var(--orbit-start)) scaleY(var(--orbit-flat))}
+  to{transform:rotate(var(--orbit-end)) scaleY(var(--orbit-flat))}
+}
+@keyframes kinetic-core-breathe{
+  0%,100%{transform:scale(1)}
+  50%{transform:scale(1.07)}
+}
+
+/* Skill wordmarks retain their original type while responding to a pointer. */
+.featured-skills[data-pointer-stage]{position:relative;isolation:isolate;overflow:hidden;gap:20px 30px}
+.featured-skills[data-pointer-stage]>span{
+  position:relative;z-index:1;display:inline-block;
+  transition:color .35s var(--ease),transform .35s var(--ease);
+}
+.featured-skills[data-pointer-stage]>span:nth-of-type(1){--skill-hover:#2e577d}
+.featured-skills[data-pointer-stage]>span:nth-of-type(2){--skill-hover:#24603e;font-weight:800;letter-spacing:-.09em}
+.featured-skills[data-pointer-stage]>span:nth-of-type(3){--skill-hover:#25647b;font-weight:500}
+.featured-skills[data-pointer-stage]>span:nth-of-type(4){--skill-hover:#3b5885;font-size:.81em}
+.featured-skills[data-pointer-stage]>span:nth-of-type(5){--skill-hover:#315e7b;font-family:Georgia,serif;font-weight:400;letter-spacing:-.09em}
+.featured-skills[data-pointer-stage]>.chapter-pointer-light{
+  width:clamp(220px,27vw,400px);
+  background:radial-gradient(circle,#ffffffc4 0%,#d9bdf468 35%,#dfff552e 48%,transparent 70%);
+}
+.service-row{transition:background .25s var(--ease)}
+.service-row h3,.service-row>svg{transition:color .3s var(--ease),transform .3s var(--ease)}
+.skill-row{transition:background .3s var(--ease)}
+.skill-row h3,.skill-row .skill{transition:color .25s var(--ease)}
+@media(hover:hover) and (pointer:fine){
+  .white-heading-mask:hover>[data-heading-line]{color:#48581e}
+  .white-ink-accent:hover{background-image:linear-gradient(100deg,#48581e,#4d5027,#78552e)}
+  .featured-skills[data-pointer-stage]>span:hover{color:var(--skill-hover,#465719);transform:translateY(-6px) scale(1.045)}
+  .service-row:hover{background:#efeee9;padding-inline:0}
+  .service-row:hover h3{color:#48581e;transform:translateX(5px)}
+  .service-row:hover>svg{color:#53661d;transform:rotate(-8deg)}
+  .skill-row:hover{background:#eeece6}
+  .skill-row:hover h3,.skill-row .skill:hover{color:#48581e}
+  .skill-row .skill:hover{text-decoration:underline;text-underline-offset:4px}
+}
+@media(max-width:1199px){
+  .service-stage{grid-template-columns:minmax(0,1fr)}
+  .service-visual{display:none}
+}
+@media(max-width:767px){
+  .service-stage{margin-top:22px;margin-bottom:40px;gap:0}
+  .chapter-pointer-light{display:none}
+  .featured-skills[data-pointer-stage]{gap:20px}
+}
+html[data-motion="off"] :is(.chapter-pointer-light){display:none}
+html[data-motion="off"] .kinetic-follow{transform:none}
+html[data-motion="off"] .white-ink-accent{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+html[data-motion="off"] :is(.featured-skills span,.service-row h3,.service-row>svg):hover,
+html[data-motion="off"] .service-row:hover :is(h3,svg){transform:none}
+@media(prefers-reduced-motion:reduce){
+  html:not([data-motion="on"]) .chapter-pointer-light{display:none}
+  html:not([data-motion="on"]) .kinetic-follow{transform:none}
+  html:not([data-motion="on"]) .white-ink-accent{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+  html:not([data-motion="on"]) :is(.featured-skills span,.service-row h3,.service-row>svg):hover,
+  html:not([data-motion="on"]) .service-row:hover :is(h3,svg){transform:none}
+}
+@media(forced-colors:active){
+  .service-visual,.chapter-pointer-light{display:none}
+  .white-ink-accent{background:none;color:CanvasText;-webkit-text-fill-color:CanvasText}
+  .service-stage{grid-template-columns:minmax(0,1fr)}
+}

@@ -22,6 +22,69 @@ export default function AnimationDirector() {
     };
   }, []);
 
+  // Scope pointer lighting to the two white-chapter surfaces. The native cursor,
+  // normal clicks, text selection and scrolling are never intercepted.
+  useEffect(() => {
+    if (preference === "off") return;
+    const media = window.matchMedia("(hover: hover) and (pointer: fine)");
+    let cleanups: (() => void)[] = [];
+    const detach = () => { cleanups.forEach(cleanup => cleanup()); cleanups = []; };
+    const attach = () => {
+      detach();
+      if (!media.matches) return;
+      document.querySelectorAll<HTMLElement>("[data-pointer-stage]").forEach(stage => {
+        let frame = 0;
+        let x = 0;
+        let y = 0;
+        const reset = () => {
+          cancelAnimationFrame(frame);
+          frame = 0;
+          stage.removeAttribute("data-pointer-active");
+          stage.style.removeProperty("--orb-shift-x");
+          stage.style.removeProperty("--orb-shift-y");
+          stage.style.removeProperty("--orb-tilt-x");
+          stage.style.removeProperty("--orb-tilt-y");
+        };
+        const render = () => {
+          frame = 0;
+          const bounds = stage.getBoundingClientRect();
+          if (!bounds.width || !bounds.height) return;
+          const localX = Math.max(0, Math.min(bounds.width, x - bounds.left));
+          const localY = Math.max(0, Math.min(bounds.height, y - bounds.top));
+          const dx = localX / bounds.width - .5;
+          const dy = localY / bounds.height - .5;
+          stage.style.setProperty("--pointer-x", `${localX}px`);
+          stage.style.setProperty("--pointer-y", `${localY}px`);
+          stage.style.setProperty("--orb-shift-x", `${dx * 36}px`);
+          stage.style.setProperty("--orb-shift-y", `${dy * 28}px`);
+          stage.style.setProperty("--orb-tilt-x", `${-dy * 14}deg`);
+          stage.style.setProperty("--orb-tilt-y", `${dx * 18}deg`);
+          stage.setAttribute("data-pointer-active", "");
+        };
+        const move = (event: PointerEvent) => {
+          if (event.pointerType === "touch") return;
+          x = event.clientX;
+          y = event.clientY;
+          if (!frame) frame = requestAnimationFrame(render);
+        };
+        stage.addEventListener("pointermove", move, { passive: true });
+        stage.addEventListener("pointerleave", reset);
+        window.addEventListener("blur", reset);
+        cleanups.push(() => {
+          stage.removeEventListener("pointermove", move);
+          stage.removeEventListener("pointerleave", reset);
+          window.removeEventListener("blur", reset);
+          reset();
+          stage.style.removeProperty("--pointer-x");
+          stage.style.removeProperty("--pointer-y");
+        });
+      });
+    };
+    attach();
+    media.addEventListener("change", attach);
+    return () => { media.removeEventListener("change", attach); detach(); };
+  }, [preference]);
+
   useEffect(() => {
     if (preference === "off") return;
     gsap.registerPlugin(ScrollTrigger);
@@ -44,7 +107,7 @@ export default function AnimationDirector() {
       });
 
       // Editorial line-mask reveal with staggered lines.
-      gsap.utils.toArray<HTMLElement>(".about-heading").forEach(heading => {
+      gsap.utils.toArray<HTMLElement>(".about-heading, [data-white-heading]").forEach(heading => {
         const lines = heading.querySelectorAll("[data-heading-line]");
         if (!lines.length || heading.getBoundingClientRect().top < window.innerHeight * 0.3) return;
         gsap.fromTo(lines, { yPercent: 108 }, {
