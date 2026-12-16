@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Github } from "lucide-react";
 import { projects } from "@/content/portfolio";
 import ProjectPreview from "./ProjectPreview";
 
@@ -12,25 +12,51 @@ export default function ProjectGallery() {
           <span className="gallery-heading-mask"><span data-heading-line>Selected <em className="gallery-ink">work.</em></span></span>
         </h2>
         <div className="project-list">
-          {projects.map(project => (
-            <article key={project.slug} className="project-item">
-              <div className="project-heading" data-reveal>
-                <div><p className="label">{project.category}</p><h3>{project.title}</h3></div>
-                <Link className="case-link" href={`/projects/${project.slug}`}>
-                  View case study <span><ArrowUpRight size={22} strokeWidth={1.6}/></span>
-                </Link>
-              </div>
-              <ProjectPreview project={{ slug: project.slug, title: project.title, theme: project.theme, media: project.media }}/>
-              <div className="project-meta" data-reveal>
-                <p>{project.description}</p>
-                <div className="project-details">
-                  {project.evidence && <span className="evidence">{project.evidence}</span>}
-                  <div className="tag-row">{project.stack.slice(0, 4).map(s => <span key={s} className="tag">{s}</span>)}</div>
-                  {project.links.map(link => <a key={link.href} href={link.href} target="_blank" rel="noreferrer" className="project-external">{link.label}<ArrowUpRight size={16} strokeWidth={1.7}/></a>)}
+          {projects.map(project => {
+            const github = project.links.filter(link => new URL(link.href).hostname === "github.com");
+            const websites = project.links.filter(link => new URL(link.href).hostname !== "github.com");
+            return (
+              <article key={project.slug} className="project-item">
+                <div className="project-heading" data-reveal>
+                  <div className="project-title"><p className="label">{project.category}</p><h3>{project.title}</h3></div>
+                  <div className="project-actions" role="group" aria-label={`${project.title} links`}>
+                    {websites.map(link => <a key={link.href} className="project-action project-action-primary" href={link.href} target="_blank" rel="noreferrer">
+                      {link.label}<ArrowUpRight size={19} strokeWidth={1.65}/>
+                    </a>)}
+                    <Link className={`project-action ${websites.length ? "" : "project-action-primary"}`} href={`/projects/${project.slug}`}>
+                      {project.slug === "fair-tours" ? "Details & audit" : "Project details"}<ArrowUpRight size={19} strokeWidth={1.65}/>
+                    </Link>
+                    {github.map(link => <a key={link.href} className="project-action project-action-github" href={link.href} target="_blank" rel="noreferrer" aria-label={`View ${project.title} GitHub repository`}>
+                      <Github size={18} strokeWidth={1.7}/> GitHub
+                    </a>)}
+                  </div>
                 </div>
-              </div>
-            </article>
-          ))}
+                <ProjectPreview project={project}/>
+                <div className="project-meta" data-reveal>
+                  <div className="project-summary">
+                    <h4 className="label">Overview</h4>
+                    <p>{project.description}</p>
+                    <dl className="project-facts">
+                      <div><dt className="label">My role</dt><dd>{project.role}</dd></div>
+                      <div><dt className="label">Technologies</dt><dd className="tag-row">{project.stack.slice(0, 4).map(s => <span key={s} className="tag">{s}</span>)}</dd></div>
+                    </dl>
+                  </div>
+                  <div className="project-details">
+                    <h4 className="label">{project.galleryEvidence.heading}</h4>
+                    <dl className="project-results">
+                      {project.galleryEvidence.metrics.map(metric => (
+                        <div className="project-result" key={metric.label}>
+                          <dt>{metric.label}</dt>
+                          <dd className={metric.value.length > 8 ? "result-text" : undefined}>{metric.value}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                    {project.galleryEvidence.note && <p className="project-evidence-note">{project.galleryEvidence.note}</p>}
+                  </div>
+                </div>
+              </article>
+            );
+          })}
         </div>
       </div>
     </section>

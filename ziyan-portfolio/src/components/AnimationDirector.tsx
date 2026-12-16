@@ -138,6 +138,9 @@ export default function AnimationDirector() {
       });
 
       gsap.utils.toArray<HTMLElement>("[data-metric]").forEach((card, index) => {
+        // On a mid-page motion toggle or route restoration, keep already reached
+        // statistics in their final state instead of creating expired one-shot triggers.
+        if (card.getBoundingClientRect().top < window.innerHeight * .72) return;
         const count = card.querySelector<HTMLElement>("[data-count]");
         const visual = count?.querySelector<HTMLElement>("[aria-hidden='true']");
         if (!count || !visual) return;

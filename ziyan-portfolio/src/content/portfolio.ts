@@ -29,7 +29,8 @@ export type Media = { src: string; alt: string; width: number; height: number; c
 export type Project = {
   slug: string; title: string; category: string; description: string; role: string; status: string; stack: string[];
   theme: string; overview: string; sections: { title: string; items: string[] }[];
-  media: Media[]; links: { label: string; href: string }[]; evidence?: string; period?: string;
+  media: Media[]; links: { label: string; href: string }[]; period?: string;
+  galleryEvidence: { heading: string; metrics: { value: string; label: string }[]; note?: string };
 };
 export const projects: Project[] = [
   {
@@ -52,7 +53,15 @@ export const projects: Project[] = [
       {src:"/images/fair-before.webp",alt:"Original Fair Tours homepage with a video-led hero and services heading",width:1700,height:822,caption:"Original homepage with a video-led hero and services section below."},
       {src:"/images/fair-audit.webp",alt:"Historical desktop PageSpeed Insights scores and paint timings",width:1203,height:837,caption:"Desktop PageSpeed Insights results captured on 7 November 2026."},
     ], links:[{label:"Visit Live Website",href:"https://fairtoursandtravels.com/"}],
-    evidence:"91/100 desktop performance · 100/100 accessibility (historical lab audit)",
+    galleryEvidence: {
+      heading: "Documented audit results",
+      metrics: [
+        { value: "91/100", label: "Performance" },
+        { value: "100/100", label: "Accessibility" },
+        { value: "100/100", label: "SEO" },
+      ],
+      note: "Historical desktop lab audit · Google PageSpeed Insights, 7 November 2026.",
+    },
   },
   {
     slug:"bugflow",title:"BugFlow", category:"Infosys Springboard Internship · Backend Engineering",
@@ -71,7 +80,15 @@ export const projects: Project[] = [
       {src:"/images/bugflow-sprint.webp",alt:"BugFlow sprint planning interface showing the active sprint and backlog",width:1185,height:831,caption:"Sprint planning interface. The sprint store is a local mock in this preview."},
     ],
     links:[{label:"View GitHub Repository",href:"https://github.com/ziyankhan-coder/_Intelligent-Software-Defect-Tracking-System-Group-2."}],
-    evidence:"Backend Lead · Five-member team · Three assigned milestones completed",
+    galleryEvidence: {
+      heading: "Engineering contribution",
+      metrics: [
+        { value: "5", label: "Team members" },
+        { value: "3", label: "Assigned milestones completed" },
+        { value: "6", label: "Defect workflow stages" },
+      ],
+      note: "Individual milestones completed; the team project is ongoing.",
+    },
   },
   {
     slug:"cinesense", title:"CineSense AI",category:"Personal Project · Full-Stack & AI",
@@ -86,7 +103,14 @@ export const projects: Project[] = [
       {src:"/images/cinesense-details.webp",alt:"CineSense trailer and audience reviews interface",width:1700,height:815,caption:"Movie trailer and audience reviews interface."},
     ],
     links:[{label:"Open Live Demo",href:"https://cine-sence-movie-recommendation.vercel.app/"},{label:"View GitHub Repository",href:"https://github.com/ziyankhan-coder/CineSense-Movie-Recommendation"}],
-    evidence:"5,000+ movie records · Content-based filtering · Gemini-powered discovery",
+    galleryEvidence: {
+      heading: "Technical highlights",
+      metrics: [
+        { value: "5,000+", label: "Movie records" },
+        { value: "Content-based", label: "Recommendation engine" },
+        { value: "Gemini", label: "AI-powered discovery" },
+      ],
+    },
   },
 ];
 export const experiences = [
