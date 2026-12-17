@@ -3,6 +3,8 @@ import "@fontsource-variable/inter";
 import "@fontsource/instrument-serif/400.css";
 import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.scss";
+import "../styles/footer-contact.scss";
+import QuickContact from "@/components/QuickContact";
 import { identity } from "@/content/portfolio";
 export const metadata:Metadata={
   metadataBase:new URL(identity.url),
@@ -13,5 +15,5 @@ export const metadata:Metadata={
   icons:{icon:"/icon.svg"}
 };
 export default function RootLayout({children}:{children:React.ReactNode}){
-  return <html lang="en" data-scroll-behavior="smooth"><body>{children}</body></html>;
+  return <html lang="en" data-scroll-behavior="smooth"><body>{children}<QuickContact email={identity.email} linkedin={identity.linkedin}/></body></html>;
 }

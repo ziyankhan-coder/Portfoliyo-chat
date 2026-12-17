@@ -8,6 +8,7 @@ export const identity = {
   socialDescription: "Explore my backend engineering, full-stack AI projects, and live client work. Available for software development roles and freelance projects.",
   github: "https://github.com/ziyankhan-coder",
   linkedin: "https://www.linkedin.com/in/ziyankhan/",
+  email: "ziyankhan809@gmail.com",
   url: "https://ziyankhan.vercel.app",
   resume: null as string | null,
 };

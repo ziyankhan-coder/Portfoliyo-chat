@@ -31,6 +31,12 @@ The CineSense route at `/projects/cinesense` now has a dedicated cinematic case 
 
 The component and scoped styles live in `src/components/CineSenseCaseStudy.tsx` and `src/styles/cinesense-case.scss`. Existing BugFlow and Fair Tours routes are unchanged.
 
+## Shared footer and contact panel
+
+The footer and bottom-right contact launcher appear across the home and project-detail pages. The footer has a scroll-revealed wordmark, hover/focus effects, useful navigation, direct email and a back-to-top link. The launcher opens a keyboard-accessible contact panel with direct email, copy-email, LinkedIn and inquiry-form actions.
+
+The approved public professional email is stored in `identity.email` in `src/content/portfolio.ts`. No personal phone number is published. The panel does not send messages automatically. It respects the shared motion preference and requires no new dependency.
+
 ## Run locally
 
 Requires Node.js 20.9+ (Node 24 was used for the build). After extracting the ZIP, open the inner `ziyan-portfolio` folder in VS Code — the folder containing `package.json`. If your terminal is in the extracted parent folder, first run `cd ziyan-portfolio`.
@@ -75,7 +81,7 @@ External project and professional links were preserved as supplied. Review them 
 
 ## Contact
 
-Without an approved professional email or messaging endpoint, the form is in **draft mode**: it validates the fields, prepares a copyable inquiry, and opens the supplied LinkedIn profile. It does not send or pretend to send anything.
+Without a configured messaging endpoint, the form is in **draft mode**: it validates the fields, prepares a copyable inquiry, and opens the supplied LinkedIn profile. It does not send or pretend to send anything. The approved email in the footer and quick contact panel opens the visitor’s email client independently of the form.
 
 To enable actual delivery:
 1. Copy `.env.example` to `.env.local` or add these variables in your hosting provider.
@@ -109,6 +115,7 @@ PORTFOLIO_URL=http://localhost:3000 python tests/smoke.py
 PORTFOLIO_URL=http://localhost:3000 python tests/motion.py
 PORTFOLIO_URL=http://localhost:3000 python tests/bugflow_case.py
 PORTFOLIO_URL=http://localhost:3000 python tests/cinesense_case.py
+PORTFOLIO_URL=http://localhost:3000 python tests/footer_contact.py
 ```
 
 An optional CHROMIUM_PATH environment variable can point to a different Chromium binary. Run against a site without CONTACT_WEBHOOK_URL to test draft mode.
