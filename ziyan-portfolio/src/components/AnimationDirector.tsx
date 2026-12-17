@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useMotionPreference } from "./motionPreference";
+import { installMobileMotion } from "./mobileMotion";
 
 export default function AnimationDirector() {
   const preference = useMotionPreference();
@@ -91,7 +92,10 @@ export default function AnimationDirector() {
     const mm = gsap.matchMedia();
     let cancelled = false;
 
-    mm.add({ desktop: "(min-width: 768px)", mobile: "(max-width: 767px)" }, context => {
+    // Phones get short, visibility-triggered effects instead of scrubbed GSAP
+    // timelines. Keep the established desktop sequences unchanged.
+    mm.add("(max-width: 767px)", () => installMobileMotion());
+    mm.add({ desktop: "(min-width: 768px)" }, context => {
       const desktop = Boolean(context.conditions?.desktop);
       // Deliberate entry transitions. Content starts visible without JS.
       gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach(el => {

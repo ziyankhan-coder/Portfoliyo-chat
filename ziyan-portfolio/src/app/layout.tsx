@@ -5,6 +5,7 @@ import "@fontsource/instrument-serif/400-italic.css";
 import "./globals.scss";
 import "../styles/footer-contact.scss";
 import "../styles/contact-delivery.scss";
+import "../styles/mobile-motion.scss";
 import QuickContact from "@/components/QuickContact";
 import { identity } from "@/content/portfolio";
 export const metadata:Metadata={

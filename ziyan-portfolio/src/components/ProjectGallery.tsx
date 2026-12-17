@@ -16,7 +16,7 @@ export default function ProjectGallery() {
             const github = project.links.filter(link => new URL(link.href).hostname === "github.com");
             const websites = project.links.filter(link => new URL(link.href).hostname !== "github.com");
             return (
-              <article key={project.slug} className="project-item">
+              <article key={project.slug} className="project-item" data-project-theme={project.theme}>
                 <div className="project-heading" data-reveal>
                   <div className="project-title"><p className="label">{project.category}</p><h3>{project.title}</h3></div>
                   <div className="project-actions" role="group" aria-label={`${project.title} links`}>

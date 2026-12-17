@@ -1,0 +1,199 @@
+/* Phone art direction. All desktop styles and existing layouts remain intact. */
+@media (max-width: 767px) {
+  /* Warm editorial contrast instead of relying on mouse hover. */
+  .about-v2 {
+    background: radial-gradient(ellipse at 95% 9%, #f4e9d0 0%, transparent 53%), var(--cream);
+    .about-heading em { color: #536127; text-decoration-color: #78874870; }
+    .about-intro-card {
+      position: relative;
+      background: linear-gradient(145deg,#fcf5e6,#f7edd9);
+      border-color: #8e805b47;
+      box-shadow: 0 8px 24px #4c391a0b;
+      &::before {
+        content: ""; position: absolute; top: 0; left: 23px; right: 23px;
+        height: 2px; border-radius: 2px;
+        background: linear-gradient(90deg,#72813b,#c2a474 60%,transparent);
+      }
+      .label { color: #65522f; }
+      .about-lead strong, .text-link { color: #42551e; }
+      .about-lead strong {
+        background: linear-gradient(#b6c18540,#b6c18540) left 92% / 100% 24% no-repeat;
+        -webkit-box-decoration-break: clone; box-decoration-break: clone;
+      }
+    }
+    .about-topic {
+      .topic-icon { background: #e3d5b7; color: #493e29; }
+      &[open] .topic-icon { background: #4b5b27; color: #fff9e9; }
+      &[open] h3 { color: #43551f; }
+      &[open] .topic-plus { background: #4b5b27; border-color: #4b5b27; }
+    }
+    .metrics-heading h3 { color: #343d20; }
+    .metric-card:not(.metric-5) .metric-number { color: #4a552b; }
+    .metric-card.metric-3 { background: #e2d8ba; }
+  }
+
+  /* White chapters use calm engineering greens and blues. */
+  .services-chapter {
+    background: linear-gradient(155deg,#fdfdf9 18%,#f4f7f2 100%);
+    .service-row > svg { color: #33654d; }
+    .service-row h3 { color: #1b382c; }
+  }
+  .skills-chapter {
+    background: #f7f9f5;
+    .featured-skills[data-pointer-stage] {
+      background: linear-gradient(140deg,#e8efe9,#f3f4ec 80%);
+      border: 1px solid #47664b26;
+      > span { color: var(--skill-hover,#264939); }
+    }
+    .skill-row h3 { color: #416047; }
+  }
+  html :is(.services-chapter,.skills-chapter) .white-ink-accent {
+    background: none; -webkit-text-fill-color: currentColor;
+    color: #326044; animation: none;
+  }
+  .electric-chapter {
+    background: radial-gradient(ellipse at 95% 0%,#f1ff9f,transparent 60%),var(--lime);
+    /* Native scroll replaces the scrubbed full-viewport blur on phones. */
+    .light-bands { filter: none; opacity: .6; background: linear-gradient(115deg,transparent 20%,#4d642316 38%,transparent 55%,#4d642315 78%,transparent 94%); }
+    .electric-heading { color: #1d2910; }
+    .electric-bottom .label { color: #34461b; }
+  }
+
+  /* Project identity colors are visible without hover. */
+  .work-gallery-v3 {
+    .gallery-ink {
+      color: #e4edac; background: none; -webkit-text-fill-color: currentColor;
+      animation: none;
+    }
+    .project-item { --mobile-project-accent: #e3edaa; --mobile-project-tint: #dfff550b; }
+    .project-item[data-project-theme="fair"] { --mobile-project-accent: #f1d4a8; --mobile-project-tint: #d9bb8e13; }
+    .project-item[data-project-theme="bugflow"] { --mobile-project-accent: #dfc6ff; --mobile-project-tint: #b68df512; }
+    .project-item[data-project-theme="cinesense"] { --mobile-project-accent: #ffc5bc; --mobile-project-tint: #ff988910; }
+    .project-heading h3 { color: var(--mobile-project-accent); }
+    .project-action-primary, .preview-arrow {
+      color: #131313; background: var(--mobile-project-accent);
+      border-color: var(--mobile-project-accent);
+    }
+    .project-preview { border-color: color-mix(in srgb,var(--mobile-project-accent) 34%,transparent); }
+    .project-details { background: linear-gradient(145deg,var(--mobile-project-tint),#111 76%); }
+    .project-result dd { color: var(--mobile-project-accent); }
+  }
+
+  /* Bring the desktop hover highlights into the mobile reading experience. */
+  .experience-chapter, .credentials-chapter {
+    .career-row .career-project-name { color: #dceca4; }
+    .career-row .career-ink { color: #dbe5ba; }
+    .career-row .career-score { color: var(--lime); }
+    .career-row::before { opacity: 1; }
+    .career-row::after, .credential::after {
+      transform: scaleX(1);
+      background: linear-gradient(90deg,#dfff5560,transparent 80%);
+    }
+  }
+  .dark-chapter-heading .dark-glyph {
+    animation: none;
+    &:last-child { color: var(--lime); }
+  }
+  html .contact-v3 .contact-ink {
+    background: none; -webkit-text-fill-color: currentColor;
+    color: #dfff55; animation: none;
+  }
+  .contact-v3 {
+    .contact-card {
+      background: linear-gradient(140deg,#1e2415,#111 72%);
+      border-color: #dfff552e;
+      .contact-card-icon { color: #dfff55; border-color: #dfff553c; background: #242c19; }
+    }
+    .contact-card:nth-child(2) {
+      background: linear-gradient(140deg,#26201a,#111 72%);
+      border-color: #e0b17a32;
+      .contact-card-icon { color: #e9c69b; background: #2b2219; border-color: #e9c69b40; }
+    }
+    .inquiry-compact { border-color: #dfff5534; }
+  }
+
+  /* Remove large moving blends and continuous paint on touch screens. The
+     portrait and technology rail keep their existing, visibility-paused life. */
+  .hero-v2 .portrait-sweep { animation: none; opacity: .2; }
+  .hero-v2 .portrait-orbit > span { animation: none; }
+  .project-preview .project-preview-stage::before { animation: none; transform: translate3d(0,0,0); }
+  .case-study.bug-case .bug-frame-glow,
+  .case-study.cine-case .cine-frame-glow,
+  .case-study.fair-case .fair-cover-light { animation: none; }
+
+  /* One-shot entrances. No pre-hidden content, no animation-dependent layout.
+     Fill backwards only for the few staggered child entrances; once done,
+     no animation transform or opacity is left on the element. */
+  [data-mobile-enter="card"], [data-mobile-enter="metric"], [data-mobile-enter="row"] {
+    animation: mobile-scene-in .56s var(--ease) backwards;
+  }
+  [data-mobile-enter="heading"] :is([data-heading-line],[data-contact-word]) {
+    animation: mobile-type-in .66s var(--ease) backwards;
+  }
+  [data-mobile-enter="heading"] > :nth-child(2) :is([data-heading-line],[data-contact-word]) { animation-delay: 70ms; }
+  [data-mobile-enter="heading"] > :nth-child(3) :is([data-heading-line],[data-contact-word]) { animation-delay: 140ms; }
+  [data-mobile-enter="heading"] .dark-glyph {
+    animation: mobile-glyph-in .53s var(--ease) backwards;
+    animation-delay: calc(var(--glyph-index,0) * 19ms);
+  }
+  [data-mobile-enter="career"] > [data-career-piece] {
+    animation: mobile-scene-in .54s var(--ease) backwards;
+    &:nth-child(2) { animation-delay: 95ms; }
+  }
+  [data-mobile-enter="career"]::after {
+    animation: mobile-rule-in .72s var(--ease) backwards;
+  }
+  [data-mobile-enter="stack"] > span {
+    animation: mobile-type-in .55s var(--ease) backwards;
+    &:nth-of-type(2) { animation-delay: 45ms; }
+    &:nth-of-type(3) { animation-delay: 90ms; }
+    &:nth-of-type(4) { animation-delay: 135ms; }
+    &:nth-of-type(5) { animation-delay: 180ms; }
+  }
+  [data-mobile-enter="media"] {
+    animation: mobile-media-in .68s var(--ease) backwards;
+    .preview-image-wrap { animation: mobile-image-in .72s var(--ease) backwards; }
+  }
+  .about-intro-card[data-mobile-enter]::before { animation: mobile-rule-in .75s var(--ease) backwards; }
+  .about-intro-card[data-mobile-enter] .about-lead strong { animation: mobile-keyword-highlight .72s .1s var(--ease) backwards; }
+  .metric-card[data-mobile-enter] .metric-arrow { animation: mobile-arrow-in .65s var(--ease) backwards; }
+
+  /* Browser-native document progress. A progressive enhancement; browsers
+     without scroll timelines simply omit this decorative indicator. */
+  @supports (animation-timeline: scroll(root block)) {
+    .site-header::after {
+      content: ""; position: absolute; top: 0; left: 0; right: 0;
+      height: 2px; background: #dfff55; pointer-events: none;
+      transform-origin: left; transform: scaleX(0);
+      animation: mobile-reading-progress 1s linear both;
+      animation-timeline: scroll(root block);
+    }
+    .site-header[data-current-theme="light"]::after { background: #526d2b; }
+    html[data-motion="off"] .site-header::after { display: none; }
+    @media (prefers-reduced-motion: reduce) {
+      html:not([data-motion="on"]) .site-header::after { display: none; }
+    }
+  }
+
+  @media (hover: none) and (pointer: coarse) {
+    :is(.pill,.project-action,.quick-contact-trigger,.about-topic summary) {
+      transition: background-color .16s, color .16s, border-color .16s;
+    }
+    :is(.pill,.project-action):active { opacity: .82; }
+    .about-topic summary:active h3 { color: #43551f; }
+  }
+  @media (forced-colors: active) {
+    .site-header::after { display: none; }
+    :is(.about-intro-card,.career-row,.credential)::before,
+    :is(.career-row,.credential)::after { display: none; }
+  }
+}
+@keyframes mobile-scene-in { from { opacity: .55; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes mobile-type-in { from { opacity: .5; transform: translateY(.44em); } to { opacity: 1; transform: none; } }
+@keyframes mobile-glyph-in { from { opacity: .55; transform: translateY(.36em); } to { opacity: 1; transform: none; } }
+@keyframes mobile-media-in { from { opacity: .64; transform: translateY(15px) scale(.985); } to { opacity: 1; transform: none; } }
+@keyframes mobile-image-in { from { transform: scale(1.025); } to { transform: none; } }
+@keyframes mobile-rule-in { from { transform: scaleX(.05); transform-origin: left; } to { transform: scaleX(1); transform-origin: left; } }
+@keyframes mobile-arrow-in { from { transform: translate(-3px,3px); } to { transform: none; } }
+@keyframes mobile-keyword-highlight { from { background-size: 0 24%; } to { background-size: 100% 24%; } }
+@keyframes mobile-reading-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
