@@ -20,6 +20,17 @@ The BugFlow route at `/projects/bugflow` now has a dedicated editorial case stud
 
 The component and scoped styles live in `src/components/BugFlowCaseStudy.tsx` and `src/styles/bugflow-case.scss`. Existing Fair Tours and CineSense case study routes are unchanged.
 
+## CineSense case study update
+
+The CineSense route at `/projects/cinesense` now has a dedicated cinematic case study:
+- Animated title, warm red gradient, responsive projector-style lighting and original application screenshots.
+- Role, status and stack; animated movie-record count and technical highlights.
+- Visual paths for content-based recommendations and Gemini-powered discovery.
+- Grouped implementation details and original-size catalog and movie-detail image links.
+- Shared motion preference and reduced-motion support, with no additional animation library.
+
+The component and scoped styles live in `src/components/CineSenseCaseStudy.tsx` and `src/styles/cinesense-case.scss`. Existing BugFlow and Fair Tours routes are unchanged.
+
 ## Run locally
 
 Requires Node.js 20.9+ (Node 24 was used for the build). After extracting the ZIP, open the inner `ziyan-portfolio` folder in VS Code — the folder containing `package.json`. If your terminal is in the extracted parent folder, first run `cd ziyan-portfolio`.
@@ -97,6 +108,7 @@ With a production server running, install Python Playwright and its Chromium bro
 PORTFOLIO_URL=http://localhost:3000 python tests/smoke.py
 PORTFOLIO_URL=http://localhost:3000 python tests/motion.py
 PORTFOLIO_URL=http://localhost:3000 python tests/bugflow_case.py
+PORTFOLIO_URL=http://localhost:3000 python tests/cinesense_case.py
 ```
 
 An optional CHROMIUM_PATH environment variable can point to a different Chromium binary. Run against a site without CONTACT_WEBHOOK_URL to test draft mode.

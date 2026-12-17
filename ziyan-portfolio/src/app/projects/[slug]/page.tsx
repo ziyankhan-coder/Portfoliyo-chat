@@ -9,6 +9,7 @@ import Footer from "@/components/Footer";
 import AnimationDirector from "@/components/AnimationDirector";
 import FairToursCaseStudy from "@/components/FairToursCaseStudy";
 import BugFlowCaseStudy from "@/components/BugFlowCaseStudy";
+import CineSenseCaseStudy from "@/components/CineSenseCaseStudy";
 
 export const generateStaticParams = () => projects.map(p=>({slug:p.slug}));
 export async function generateMetadata({params}:{params:Promise<{slug:string}>}):Promise<Metadata>{
@@ -20,8 +21,8 @@ export default async function CaseStudy({params}:{params:Promise<{slug:string}>}
   const {slug}=await params;const project=projects.find(p=>p.slug===slug); if(!project)notFound();
   const next=projects[(projects.indexOf(project)+1)%projects.length];
   return <><a className="skip-link" href="#main">Skip to content</a><Header/>
-    <main id="main" className={`case-study${slug === "fair-tours" ? " fair-case" : slug === "bugflow" ? " bug-case" : ""}`}>
-      {slug === "fair-tours" ? <FairToursCaseStudy project={project}/> : slug === "bugflow" ? <BugFlowCaseStudy project={project}/> : <>
+    <main id="main" className={`case-study${slug === "fair-tours" ? " fair-case" : slug === "bugflow" ? " bug-case" : slug === "cinesense" ? " cine-case" : ""}`}>
+      {slug === "fair-tours" ? <FairToursCaseStudy project={project}/> : slug === "bugflow" ? <BugFlowCaseStudy project={project}/> : slug === "cinesense" ? <CineSenseCaseStudy project={project}/> : <>
       <section className="case-hero" data-theme="dark"><div className="container"><Link href="/#projects" className="text-link back-link"><ArrowLeft size={18}/> All projects</Link><p className="label">{project.category}</p><h1 className="display" data-reveal>{project.title}.</h1><p className="case-lead">{project.description}</p><div className="actions">{project.links.map(link=><a key={link.href} href={link.href} className="pill" target="_blank" rel="noreferrer">{link.label} <ArrowUpRight size={17}/></a>)}</div>
       <figure className={`case-cover ${project.theme}`}><Image preload unoptimized src={project.media[0].src} alt={project.media[0].alt} width={project.media[0].width} height={project.media[0].height} sizes="90vw"/><figcaption>{project.media[0].caption}</figcaption></figure>
       </div></section>
