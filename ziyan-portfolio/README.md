@@ -9,6 +9,17 @@ An original, editorial portfolio built from the supplied content brief and publi
 - About now uses an editorial intro card, interactive expandable topics, and the five supplied statistics with animated counters and links. Three listed professional credentials are featured; the additional training remains available under the expandable list.
 - A persistent Motion on/off control respects your system setting and can override it. It pauses continuous and scroll animation, restores final counter values and keeps the layout usable.
 
+## BugFlow case study update
+
+The BugFlow route at `/projects/bugflow` now has a dedicated editorial case study:
+- Animated lavender-to-blue title, cursor-responsive lighting and original dashboard image.
+- Project facts, animated engineering counts, and the three documented internship milestones.
+- A responsive API reference and six-stage defect lifecycle.
+- Original-size screenshot links and clear labels for mock-mode team previews.
+- The shared motion preference and reduced-motion support apply throughout.
+
+The component and scoped styles live in `src/components/BugFlowCaseStudy.tsx` and `src/styles/bugflow-case.scss`. Existing Fair Tours and CineSense case study routes are unchanged.
+
 ## Run locally
 
 Requires Node.js 20.9+ (Node 24 was used for the build). After extracting the ZIP, open the inner `ziyan-portfolio` folder in VS Code — the folder containing `package.json`. If your terminal is in the extracted parent folder, first run `cd ziyan-portfolio`.
@@ -85,6 +96,7 @@ With a production server running, install Python Playwright and its Chromium bro
 ```bash
 PORTFOLIO_URL=http://localhost:3000 python tests/smoke.py
 PORTFOLIO_URL=http://localhost:3000 python tests/motion.py
+PORTFOLIO_URL=http://localhost:3000 python tests/bugflow_case.py
 ```
 
 An optional CHROMIUM_PATH environment variable can point to a different Chromium binary. Run against a site without CONTACT_WEBHOOK_URL to test draft mode.
