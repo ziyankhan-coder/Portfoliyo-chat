@@ -27,14 +27,27 @@ with sync_playwright() as p:
   page.locator('#inquiry input[name="email"]').fill('test@example.com')
   page.locator('#inquiry select[name="type"]').select_option('Freelance project')
   page.locator('#inquiry textarea[name="message"]').fill('A test inquiry.')
-  page.get_by_role('button',name='Prepare Inquiry').click()
-  assert page.locator('#draft').input_value().endswith('A test inquiry.')
-  page.get_by_role('button',name='Copy inquiry').click()
+  # Simulate mail-service acceptance; never send a real inquiry from a smoke test.
+  page.route('**/api/contact',lambda route:route.fulfill(status=200,content_type='application/json',body='{"ok":true}'))
+  page.get_by_role('button',name='Send message').click()
+  page.get_by_text('Message sent successfully!').wait_for()
+  assert page.locator('#inquiry textarea[name="message"]').input_value()==''
+  page.unroute('**/api/contact')
+  page.route('**/api/contact',lambda route:route.fulfill(status=502,content_type='application/json',body='{"ok":false}'))
+  page.locator('#inquiry input[name="name"]').fill('Test Visitor')
+  page.locator('#inquiry input[name="email"]').fill('test@example.com')
+  page.locator('#inquiry textarea[name="message"]').fill('A test inquiry.')
+  page.get_by_role('button',name='Send message').click()
+  page.get_by_text('Message not confirmed').wait_for()
+  assert page.locator('#inquiry textarea[name="message"]').input_value()=='A test inquiry.'
+  assert page.get_by_role('link',name='Open email draft').get_attribute('href').startswith('mailto:')
+  page.unroute('**/api/contact')
+  bad=[item for item in bad if not item[1].endswith('/api/contact')]
   for path,title in [('fair-tours','Fair Tours & Travels.'),('bugflow','BugFlow.'),('cinesense','CineSense AI.')]:
    page.goto(base+'/projects/'+path,wait_until='networkidle')
    assert page.locator('h1').inner_text()==title
    assert page.evaluate('document.documentElement.scrollWidth<=innerWidth')
-  results[name]={'viewport':overflow,'errors':errors,'failed_http':bad,'form':'Draft generated','case_studies':3,'menu':'Passed'}
+  results[name]={'viewport':overflow,'errors':errors,'failed_http':bad,'form':'Mocked send confirmation and failure fallback passed','case_studies':3,'menu':'Passed'}
   page.close()
  # Normal motion and scroll chapter colors
  page=browser.new_page(viewport={'width':1440,'height':900},device_scale_factor=1)

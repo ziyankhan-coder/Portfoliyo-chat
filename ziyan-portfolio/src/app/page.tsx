@@ -135,7 +135,7 @@ export default function Home(){
               <a href="#inquiry" className="contact-card-link" data-inquiry-type="Freelance project">Discuss Your Project <ArrowUpRight size={19}/></a>
             </article>
           </div>
-          <ContactForm enabled={Boolean(process.env.CONTACT_WEBHOOK_URL)}/>
+          <ContactForm/>
           <div className="social-links"><a href={identity.github} target="_blank" rel="noreferrer">GitHub <ArrowUpRight size={22}/></a><a href={identity.linkedin} target="_blank" rel="noreferrer">LinkedIn <ArrowUpRight size={22}/></a><a href={identity.url}>Portfolio <ArrowUpRight size={22}/></a></div>
         </div>
       </section>

@@ -81,15 +81,9 @@ External project and professional links were preserved as supplied. Review them 
 
 ## Contact
 
-Without a configured messaging endpoint, the form is in **draft mode**: it validates the fields, prepares a copyable inquiry, and opens the supplied LinkedIn profile. It does not send or pretend to send anything. The approved email in the footer and quick contact panel opens the visitor’s email client independently of the form.
+The contact form has three required fields (name, email and message) and an optional topic. It sends the message through the server and shows an animated confirmation only on an explicit mail-provider success response. If sending cannot be confirmed, the visitor can open a prefilled email draft; the direct-email links also work independently of the form.
 
-To enable actual delivery:
-1. Copy `.env.example` to `.env.local` or add these variables in your hosting provider.
-2. Configure `CONTACT_WEBHOOK_URL` to an HTTPS service you control, which accepts the JSON body and confirms successful delivery with a 2xx response. Set `CONTACT_WEBHOOK_TOKEN` if the webhook uses a Bearer token.
-3. Rebuild and deploy. Test the entire delivery chain with an actual inquiry.
-4. Configure upstream rate limiting / spam protection on your production endpoint. The included server route validates input, limits body size, uses a honeypot and times out the request; this is not a full production spam mitigation service.
-
-Never put credentials in NEXT_PUBLIC_ variables. The site does not ship a secret, email address, or fake API.
+Follow [EMAIL_SETUP.md](EMAIL_SETUP.md) to authorize the included Google Apps Script mail endpoint, set your private environment variables, and test delivery to the portfolio inbox. An existing authenticated webhook can also be used with the explicit JSON success contract described there. Never commit credentials or use NEXT_PUBLIC_ variables for secrets.
 
 ## Deploy on Vercel
 
@@ -118,4 +112,4 @@ PORTFOLIO_URL=http://localhost:3000 python tests/cinesense_case.py
 PORTFOLIO_URL=http://localhost:3000 python tests/footer_contact.py
 ```
 
-An optional CHROMIUM_PATH environment variable can point to a different Chromium binary. Run against a site without CONTACT_WEBHOOK_URL to test draft mode.
+An optional CHROMIUM_PATH environment variable can point to a different Chromium binary. The browser smoke test intercepts contact submissions, so it never sends real email. Run `node --test tests/contact-delivery.test.mjs` for server and script delivery tests. See EMAIL_SETUP.md for the separate live inbox check.
